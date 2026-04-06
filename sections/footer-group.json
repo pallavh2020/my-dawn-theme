@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "brand_designers_zcihpH": {
+      "type": "brand-designers",
+      "name": "Brand Designers",
+      "settings": {}
+    },
+    "testimonials_LtzpDB": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_block_eHDphf": {
+          "type": "quote_block",
+          "settings": {
+            "quote": "This store stands out for its superior quality, professionalism, and overall experience.",
+            "author_name": "Neel"
+          }
+        },
+        "quote_block_qM6L93": {
+          "type": "quote_block",
+          "settings": {
+            "quote": "An excellent store that delivers both quality and reliability at a high standard.",
+            "author_name": "Ram"
+          }
+        },
+        "quote_block_xkr83p": {
+          "type": "quote_block",
+          "settings": {
+            "quote": "A top-tier store providing a remarkable and satisfying shopping experience.",
+            "author_name": "Rajesh Kumar"
+          }
+        }
+      },
+      "block_order": [
+        "quote_block_eHDphf",
+        "quote_block_qM6L93",
+        "quote_block_xkr83p"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "title": "What Our Customgfwsgers Say"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "brand_designers_zcihpH",
+    "testimonials_LtzpDB",
+    "footer"
+  ]
+}

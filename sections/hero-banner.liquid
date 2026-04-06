@@ -1,0 +1,24 @@
+<div style="text-align: center; padding: 60px 20px; background-color: #e3f2fd;">
+  <h1 style="font-size: 35px; color: #333; margin: 0;">
+    {{ section.settings.banner_heading }}
+  </h1>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Heading",
+      "default": "Default Hero Text"
+    }
+  ],
+  "presets": [
+    {   
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

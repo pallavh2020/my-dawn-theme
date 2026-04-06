@@ -1,0 +1,86 @@
+<style>
+  .testimonials-section {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+  .testimonial-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    width: 300px;
+    text-align: left;
+  }
+  .testimonial-quote {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+  }
+  .testimonial-author {
+    font-weight: bold;
+    color: #222;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+</style>
+
+<div class="testimonials-section">
+  <h2 style="margin-bottom: 40px;">{{ section.settings.title }}</h2>
+
+  <div class="testimonial-container">
+    {% for block in section.blocks %}
+      <div class="testimonial-card" {{ block.shopify_attributes }}>
+        <p class="testimonial-quote">"{{ block.settings.quote }}"</p>
+        <p class="testimonial-author">- {{ block.settings.author_name }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "What Our Customers Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote_block",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Customer Quote",
+          "default": "A top-tier store providing a remarkable and satisfying shopping experience."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Rajesh Kumar"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,120 @@
+<style>
+
+  .banner-container-{{ section.id }} {
+    width: 100%;
+    max-width: 1200px; 
+    margin: 40px auto; 
+    box-sizing: border-box;
+    border-radius: 15px;
+    
+   
+    background-color: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_vertical }}px 20px;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  .banner-image-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+  }
+
+  .banner-image-wrapper img {
+    width: 90%; 
+    height: 450px; 
+    object-fit: cover; 
+    display: block;
+  }
+
+  .banner-heading {
+    font-size: 32px; 
+    font-weight: bold;
+    color: #222;
+    margin-top: 25px;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+  }
+</style>
+
+{% if section.settings.show_banner == true %}
+  <div class="banner-container-{{ section.id }}">
+    
+    <div class="banner-image-wrapper">
+      {% if section.settings.banner_image != blank %}
+       <img 
+          src="{{ section.settings.banner_image | image_url: width: 1600 }}" 
+          alt="{{ section.settings.banner_image.alt | default: 'Banner' }}"
+          width="{{ section.settings.banner_image.width }}"
+          height="{{ section.settings.banner_image.height }}"
+          loading="lazy"
+          style="max-width: 100%; height: 450px; object-fit: cover;"
+        >
+      {% else %}
+        <div style="background: #f4f4f4; padding: 100px; text-align: center;">Banner Image Here</div>
+      {% endif %}
+    </div>
+
+    <h2 class="banner-heading">
+      {{ section.settings.banner_heading }}
+    </h2>
+    
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Simple Banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show this banner?",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Upload Banner Photo"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Banner Heading",
+      "default": "Welcome to our Awesome Store!"
+    },
+    {
+     "type":"color",
+     "id":"bg_color",
+     "label":"Background Color",
+     "default":"#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top/Bottom Spacing",
+      "default":40
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {"value": "left","label": "Left"},
+        {"value": "center","label": "Center"},
+        {"value": "right","label": "Right"}
+      ],
+      "default":"center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Simple Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+<style>
+  .designers-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+    background-color: #f4f4f4;
+  }
+  .designer-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  .designer-card:hover {
+    transform: translateY(-5px);
+  }
+  .designer-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; 
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #111;
+  }
+  .designer-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 10px;
+  }
+  .designer-bio {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.5;
+  }
+</style>
+
+<div style="background-color: #f4f4f4; padding-top: 50px;">
+  <h2 style="text-align: center; font-size: 36px; margin: 0;">Meet Our Designers</h2>
+</div>
+
+<div class="designers-container">
+  
+  {% for designer in shop.metaobjects.brand_designer.values %}
+    <div class="designer-card">
+      
+      {% if designer.file.value != blank %}
+        <img class="designer-photo" src="{{ designer.file.value | image_url: width: 300 }}" alt="{{ designer.name }}" height="auto" width="auto">
+      {% else %}
+        <div class="designer-photo" style="background: #ccc; display: inline-block;"></div>
+      {% endif %}
+      
+      <div class="designer-name">{{ designer.name }}</div>
+      <div class="designer-bio">{{ designer.bio }}</div>
+      
+    </div>
+  {% endfor %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Brand Designers",
+  "presets": [
+    {
+      "name": "Brand Designers"
+    }
+  ]
+}
+{% endschema %}
